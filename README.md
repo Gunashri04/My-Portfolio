@@ -1,61 +1,79 @@
-# Gunashri V I — Developer Portfolio
+# Gunashri V I | Developer Portfolio
 
-Personal portfolio website built with React.js, Vite, Tailwind CSS, React Router, Motion for React, Lucide React, and EmailJS.
+A modern, responsive personal portfolio showcasing my technical skills, projects, internship experience, and educational background.
 
-## Project Structure
+## About
 
-```text
-public/
-  assets/
-    gunashri-profile.jpg       # Profile photo (Hero & About Me)
-    Gunashri_V_I_Resume.pdf    # Downloadable 1-page resume PDF
-  favicon.svg                  # Initials favicon
-src/
-  data/                        # All portfolio content separated from UI
-    profileData.js             # Personal details, bio, education, certifications
-    experienceData.js          # Internship experience entries
-    skillsData.js              # Technical skill categories
-    projectsData.js            # All 9 documented projects & filter categories
-  components/
-    icons/
-      BrandIcons.jsx           # GitHub & LinkedIn SVG icons
-    layout/                    # Shared site chrome and helpers
-      Navbar.jsx               # Sticky header, navigation links, Download CV
-      Footer.jsx               # "Let's Work Together" banner & footer
-      SectionHeader.jsx        # Uppercase label + section heading
-      ScrollToTop.jsx          # Route & hash scroll behavior
-    sections/                  # Modular Home page sections
-      HeroSection.jsx
-      AboutSection.jsx
-      EducationSection.jsx
-      SkillsSection.jsx
-      CertificationsSection.jsx
-      ContactSection.jsx
-  pages/
-    HomePage.jsx               # Home view (Hero -> About -> Education -> Skills -> Certifications -> Contact)
-    ProjectsPage.jsx           # Dedicated Projects view with category filters & 9 project cards
-    ExperiencePage.jsx         # Dedicated Internships / Experience view with status filters & 5 internships
-  App.jsx                      # Router & Motion configuration
-  main.jsx                     # React entry point
-  index.css                    # Tailwind CSS v4 theme tokens & base styles
-```
+I am a final-year Information Technology student interested in software development, full-stack application development, and emerging technologies. I enjoy building practical applications and solving real-world problems through technology.
 
-## Local Development
+This portfolio highlights my development journey, technical capabilities, and projects.
+
+## Portfolio Highlights
+
+- **About Me** – Professional introduction and background.
+- **Education** – Academic qualifications.
+- **Technical Skills** – Programming languages, frameworks, and tools.
+- **Projects** – A collection of 9 projects with descriptions and technologies.
+- **Experience** – Internship experience and practical exposure.
+- **Certifications** – Professional learning and certifications.
+- **Contact** – Links to connect with me.
+
+## Tech Stack
+
+- **Frontend:** React.js, Vite, Tailwind CSS
+- **Routing:** React Router
+- **Animations:** Motion for React
+- **Icons:** Lucide React
+- **Email Integration:** EmailJS
+- **Languages:** JavaScript, HTML5, CSS3
+
+## Getting Started
+
+### Prerequisites
+
+- Node.js
+- npm
+
+### Installation
 
 ```bash
+git clone https://github.com/Gunashri04/My-Portfolio.git
+cd My-Portfolio
 npm install
 npm run dev
 ```
 
-## Build for Production
+Open the local URL displayed in your terminal to view the portfolio.
+
+### Production Build
 
 ```bash
 npm run build
 npm run preview
 ```
 
-## EmailJS Setup (Optional)
+## Environment Configuration
 
-1. Copy `.env.example` to `.env`.
-2. Fill in `VITE_EMAILJS_SERVICE_ID`, `VITE_EMAILJS_TEMPLATE_ID`, and `VITE_EMAILJS_PUBLIC_KEY`.
-3. Restart `npm run dev` (or add the same environment variables in Vercel Project Settings).
+EmailJS is optional. To enable the contact form:
+
+1. Create a `.env` file using `.env.example` as a reference.
+2. Configure the following environment variables:
+
+```env
+VITE_EMAILJS_SERVICE_ID=
+VITE_EMAILJS_TEMPLATE_ID=
+VITE_EMAILJS_PUBLIC_KEY=
+```
+
+3. Restart the development server.
+
+Never commit your actual `.env` file or expose private credentials.
+
+## Connect With Me
+
+- **GitHub:** [Gunashri04](https://github.com/Gunashri04)
+- **LinkedIn:** [Gunashri Venkatesan](https://www.linkedin.com/in/gunashrivenkat04)
+
+---
+
+*Designed and developed by Gunashri V I.*

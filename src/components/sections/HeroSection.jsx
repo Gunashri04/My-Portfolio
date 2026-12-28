@@ -1,4 +1,3 @@
-import { Link } from 'react-router-dom';
 import { motion } from 'motion/react';
 import { ArrowRight, Download, Mail, MapPin } from 'lucide-react';
 import { GithubIcon, LinkedinIcon } from '../icons/BrandIcons';
@@ -39,20 +38,29 @@ export default function HeroSection() {
             {PERSONAL_INFO.heroIntro}
           </p>
 
-          <p className="mt-4 inline-flex items-center gap-2 text-sm text-zinc-400">
-            <MapPin className="h-4 w-4 text-[#8B5CF6]" />
-            {PERSONAL_INFO.location}
-          </p>
+          <div className="mt-4 flex flex-wrap items-center gap-3 text-sm text-zinc-400">
+            <span className="inline-flex items-center rounded-full border border-[#8B5CF6]/30 bg-[#8B5CF6]/10 px-3 py-0.5 text-xs font-medium text-[#A78BFA]">
+              CGPA: 8.5 / 10
+            </span>
+            <span className="text-zinc-700">•</span>
+            <span className="inline-flex items-center gap-2">
+              <MapPin className="h-4 w-4 text-[#8B5CF6]" />
+              {PERSONAL_INFO.location}
+            </span>
+          </div>
 
           {/* Primary Action Buttons */}
           <div className="mt-8 flex flex-wrap items-center gap-3.5">
-            <Link
-              to="/projects"
-              className="inline-flex items-center gap-2 rounded-xl bg-[#8B5CF6] px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-[#8B5CF6]/25 transition-all hover:bg-[#7C3AED] hover:shadow-[#8B5CF6]/35"
+            <button
+              type="button"
+              onClick={() => {
+                document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' });
+              }}
+              className="inline-flex items-center gap-2 rounded-xl bg-[#8B5CF6] px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-[#8B5CF6]/25 transition-all hover:bg-[#7C3AED] hover:shadow-[#8B5CF6]/35 cursor-pointer"
             >
               View Projects
               <ArrowRight className="h-4 w-4" />
-            </Link>
+            </button>
 
             <button
               type="button"

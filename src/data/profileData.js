@@ -83,27 +83,12 @@ export const CERTIFICATIONS_AND_COURSES = [
   {
     id: 'aws-machine-learning',
     title: 'Machine Learning Course',
-    organization: 'AWS',
-  },
-  {
-    id: 'guvi-generative-ai',
-    title: 'Generative AI Webinar',
-    organization: 'HCL GUVI',
+    organization: 'Amazon Web Services',
   },
   {
     id: 'wadhwani-self-presentation',
     title: 'Self Presentation Course',
-    organization: 'Wadhwani',
-  },
-  {
-    id: 'canva-workshop',
-    title: 'Canva Workshop',
-    organization: 'Canva',
-  },
-  {
-    id: 'codebind-ai-workshop',
-    title: 'AI Workshop',
-    organization: 'CodeBind Technologies',
+    organization: 'Wadhwani Foundation',
   },
 ];
 
@@ -114,9 +99,9 @@ export const ACHIEVEMENTS_AND_PARTICIPATION = [
     detail: 'Participant (2024–2026)',
   },
   {
-    id: 'ideathon-25',
-    title: "Ideathon'25",
-    detail: 'Participant',
+    id: 'nm-niral-thiruvizha-2026',
+    title: 'NM - Niral Thiruvizha',
+    detail: 'Participant (2026)',
   },
   {
     id: 'project-expo-26',
@@ -127,5 +112,15 @@ export const ACHIEVEMENTS_AND_PARTICIPATION = [
     id: 'pes-nexus',
     title: 'PES NEXUS',
     detail: 'Participant',
+  },
+  {
+    id: 'canva-workshop',
+    title: 'Canva Workshop',
+    detail: 'Canva',
+  },
+  {
+    id: 'codebind-ai-workshop',
+    title: 'AI Workshop',
+    detail: 'CodeBind Technologies',
   },
 ];

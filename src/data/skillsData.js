@@ -7,7 +7,7 @@ export const SKILL_CATEGORIES = [
   {
     id: 'programming-languages',
     title: 'Programming Languages',
-    skills: ['Python', 'SQL', 'C++', 'JavaScript'],
+    skills: ['Python', 'C++', 'JavaScript'],
   },
   {
     id: 'frontend',
@@ -22,7 +22,7 @@ export const SKILL_CATEGORIES = [
   {
     id: 'databases',
     title: 'Databases',
-    skills: ['MySQL', 'SQLite', 'MongoDB', 'Oracle SQL Plus', 'PL/SQL'],
+    skills: ['SQL', 'MySQL', 'SQLite', 'MongoDB', 'Oracle SQL Plus', 'PL/SQL'],
   },
   {
     id: 'data-analytics',

@@ -23,9 +23,10 @@ export const EXPERIENCES = [
     duration: '2 July 2026 – Present',
     isCurrent: true,
     details: [
-      'Python, SQL, and Oracle SQL Plus',
-      'PL/SQL',
-      'AI/ML concepts, Power BI, and Deep Learning exposure',
+      'Practicing software development and core programming concepts using Python.',
+      'Working with SQL, Oracle SQL Plus, and PL/SQL for database querying and management.',
+      'Gaining exposure to AI/ML concepts, Deep Learning, and Power BI dashboards.',
+      'Developed Career AI – Career Recommendation System to recommend career paths from skills, interests, and academic backgrounds.',
     ],
   },
   {

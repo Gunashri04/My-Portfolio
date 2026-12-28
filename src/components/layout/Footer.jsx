@@ -1,15 +1,17 @@
-import { Link } from 'react-router-dom';
 import { ArrowRight, Mail, MapPin } from 'lucide-react';
 import { GithubIcon, LinkedinIcon } from '../icons/BrandIcons';
 import { PERSONAL_INFO, getGmailComposeUrl } from '../../data/profileData';
 
 const CURRENT_YEAR = new Date().getFullYear();
 
+const scrollToSection = (sectionId) => {
+  document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth' });
+};
+
 /**
  * Shared "Let's Work Together" call-to-action banner and site footer.
  */
 export default function Footer() {
-
   return (
     <footer className="border-t border-zinc-800/80 bg-[#0B0B0F] pt-16 pb-10">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
@@ -36,19 +38,21 @@ export default function Footer() {
             </div>
 
             <div className="flex flex-wrap items-center gap-3 shrink-0">
-              <Link
-                to="/#contact"
-                className="inline-flex items-center gap-2 rounded-xl bg-[#8B5CF6] px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-[#8B5CF6]/20 transition-all hover:bg-[#7C3AED]"
+              <button
+                type="button"
+                onClick={() => scrollToSection('contact')}
+                className="inline-flex items-center gap-2 rounded-xl bg-[#8B5CF6] px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-[#8B5CF6]/20 transition-all hover:bg-[#7C3AED] cursor-pointer"
               >
                 Get in Touch
                 <ArrowRight className="h-4 w-4" />
-              </Link>
-              <Link
-                to="/projects"
-                className="inline-flex items-center gap-2 rounded-xl border border-zinc-700 bg-[#181822] px-5 py-3 text-sm font-semibold text-zinc-200 transition-colors hover:border-[#8B5CF6]/60 hover:text-white"
+              </button>
+              <button
+                type="button"
+                onClick={() => scrollToSection('projects')}
+                className="inline-flex items-center gap-2 rounded-xl border border-zinc-700 bg-[#181822] px-5 py-3 text-sm font-semibold text-zinc-200 transition-colors hover:border-[#8B5CF6]/60 hover:text-white cursor-pointer"
               >
                 View Projects
-              </Link>
+              </button>
             </div>
           </div>
         </div>
@@ -75,18 +79,34 @@ export default function Footer() {
           {/* Quick Navigation & Social Links */}
           <div className="flex flex-wrap items-center gap-4">
             <div className="flex items-center gap-4 text-sm text-zinc-400 mr-2">
-              <Link to="/" className="transition-colors hover:text-white">
+              <button
+                type="button"
+                onClick={() => scrollToSection('hero')}
+                className="transition-colors hover:text-white cursor-pointer"
+              >
                 Home
-              </Link>
-              <Link to="/projects" className="transition-colors hover:text-white">
+              </button>
+              <button
+                type="button"
+                onClick={() => scrollToSection('projects')}
+                className="transition-colors hover:text-white cursor-pointer"
+              >
                 Projects
-              </Link>
-              <Link to="/experience" className="transition-colors hover:text-white">
+              </button>
+              <button
+                type="button"
+                onClick={() => scrollToSection('experience')}
+                className="transition-colors hover:text-white cursor-pointer"
+              >
                 Experience
-              </Link>
-              <Link to="/#contact" className="transition-colors hover:text-white">
+              </button>
+              <button
+                type="button"
+                onClick={() => scrollToSection('contact')}
+                className="transition-colors hover:text-white cursor-pointer"
+              >
                 Contact
-              </Link>
+              </button>
             </div>
 
             <div className="flex items-center gap-2">

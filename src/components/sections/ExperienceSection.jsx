@@ -1,17 +1,16 @@
 import { useState } from 'react';
 import { motion } from 'motion/react';
-import { ArrowLeft, Briefcase, Calendar } from 'lucide-react';
-import { Link } from 'react-router-dom';
-import SectionHeader from '../components/layout/SectionHeader';
-import { EXPERIENCES } from '../data/experienceData';
+import { Briefcase, Calendar } from 'lucide-react';
+import SectionHeader from '../layout/SectionHeader';
+import { EXPERIENCES } from '../../data/experienceData';
 
 const EXPERIENCE_FILTERS = ['All', 'Ongoing', 'Completed'];
 
 /**
- * Dedicated Internships / Work Experience page displaying all 5 internships
+ * Work Experience / Internships section displayed directly on the Home page
  * with status filter tabs, duration badges, and detailed responsibilities.
  */
-export default function ExperiencePage() {
+export default function ExperienceSection() {
   const [activeFilter, setActiveFilter] = useState('All');
 
   // Filter internships based on whether they are marked as ongoing ("Present")
@@ -28,19 +27,11 @@ export default function ExperiencePage() {
   };
 
   return (
-    <main className="py-14 md:py-20">
+    <section id="experience" className="border-t border-zinc-800/70 py-16 md:py-24">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <Link
-          to="/"
-          className="mb-8 inline-flex items-center gap-2 text-sm font-medium text-zinc-400 transition-colors hover:text-[#A78BFA]"
-        >
-          <ArrowLeft className="h-4 w-4" />
-          Back to Home
-        </Link>
-
         <SectionHeader
           label="Work Experience"
-          title="Internships & Practical Experience"
+          title="Internships & practical experience"
           subtitle="Hands-on industry and technical internship experience across software development, full-stack web engineering, AI/ML, and data analytics."
         />
 
@@ -87,7 +78,8 @@ export default function ExperiencePage() {
               key={exp.id}
               layout
               initial={{ opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.1 }}
               transition={{ duration: 0.3, delay: index * 0.04 }}
               className="rounded-2xl border border-zinc-800 bg-[#121218] p-6 md:p-7 transition-colors hover:border-[#8B5CF6]/45"
             >
@@ -97,9 +89,9 @@ export default function ExperiencePage() {
                     <Briefcase className="h-4 w-4" />
                   </span>
                   <div>
-                    <h2 className="font-display text-lg font-semibold text-zinc-100">
+                    <h3 className="font-display text-lg font-semibold text-zinc-100">
                       {exp.role}
-                    </h2>
+                    </h3>
                     <p className="text-sm font-medium text-[#A78BFA]">
                       {exp.company}
                     </p>
@@ -136,6 +128,6 @@ export default function ExperiencePage() {
           ))}
         </div>
       </div>
-    </main>
+    </section>
   );
 }

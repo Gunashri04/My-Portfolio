@@ -1,23 +1,26 @@
 import HeroSection from '../components/sections/HeroSection';
 import AboutSection from '../components/sections/AboutSection';
-import EducationSection from '../components/sections/EducationSection';
 import SkillsSection from '../components/sections/SkillsSection';
+import ExperienceSection from '../components/sections/ExperienceSection';
+import ProjectsSection from '../components/sections/ProjectsSection';
 import CertificationsSection from '../components/sections/CertificationsSection';
+import EducationSection from '../components/sections/EducationSection';
 import ContactSection from '../components/sections/ContactSection';
 
 /**
- * Home page rendering sections in the requested order:
- * Hero (Home) -> About -> Education -> Skills -> Certifications -> Contact.
- * (Projects and Experience/Internships are displayed on their dedicated /projects and /experience pages.)
+ * Single-page Home view rendering all sections in the exact order of the top menu bar:
+ * Hero (Home) -> About -> Skills -> Experience -> Projects -> Certifications -> Education -> Contact.
  */
 export default function HomePage() {
   return (
     <main>
       <HeroSection />
       <AboutSection />
-      <EducationSection />
       <SkillsSection />
+      <ExperienceSection />
+      <ProjectsSection />
       <CertificationsSection />
+      <EducationSection />
       <ContactSection />
     </main>
   );

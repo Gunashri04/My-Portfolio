@@ -1,16 +1,15 @@
 import { useState } from 'react';
 import { motion } from 'motion/react';
-import { ArrowLeft, FolderGit2 } from 'lucide-react';
-import { GithubIcon } from '../components/icons/BrandIcons';
-import { Link } from 'react-router-dom';
-import SectionHeader from '../components/layout/SectionHeader';
-import { PROJECT_FILTERS, PROJECTS } from '../data/projectsData';
+import { FolderGit2 } from 'lucide-react';
+import { GithubIcon } from '../icons/BrandIcons';
+import SectionHeader from '../layout/SectionHeader';
+import { PROJECT_FILTERS, PROJECTS } from '../../data/projectsData';
 
 /**
- * Dedicated Projects page displaying all 9 projects with category filter tabs,
- * tech stack badges, and GitHub repository links only (no screenshots or live demos).
+ * Projects section displayed directly on the Home page with category filter tabs,
+ * tech stack pills, and GitHub repository links (no screenshots or live demos).
  */
-export default function ProjectsPage() {
+export default function ProjectsSection() {
   const [activeFilter, setActiveFilter] = useState('All');
 
   const filteredProjects =
@@ -24,20 +23,12 @@ export default function ProjectsPage() {
   };
 
   return (
-    <main className="py-14 md:py-20">
+    <section id="projects" className="border-t border-zinc-800/70 py-16 md:py-24">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <Link
-          to="/"
-          className="mb-8 inline-flex items-center gap-2 text-sm font-medium text-zinc-400 transition-colors hover:text-[#A78BFA]"
-        >
-          <ArrowLeft className="h-4 w-4" />
-          Back to Home
-        </Link>
-
         <SectionHeader
-          label="Portfolio"
-          title="All Projects"
-          subtitle="A collection of 9 documented software engineering, full-stack web, AI/ML, and spatial computing projects."
+          label="Projects"
+          title="Featured & documented projects"
+          subtitle="A collection of 9 software engineering, full-stack web, AI/ML, and spatial computing projects."
         />
 
         {/* Category Filter Tabs */}
@@ -83,7 +74,8 @@ export default function ProjectsPage() {
               key={project.id}
               layout
               initial={{ opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.1 }}
               transition={{ duration: 0.3, delay: index * 0.03 }}
               className="flex flex-col justify-between rounded-2xl border border-zinc-800 bg-[#121218] p-6 transition-colors hover:border-[#8B5CF6]/50"
             >
@@ -152,6 +144,6 @@ export default function ProjectsPage() {
           ))}
         </div>
       </div>
-    </main>
+    </section>
   );
 }

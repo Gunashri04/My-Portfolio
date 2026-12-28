@@ -14,6 +14,7 @@ export default function AboutSection() {
       label: 'Degree',
       value: 'B.Tech – Information Technology',
       subValue: '(Jeppiaar Engineering College)',
+      badge: 'CGPA: 8.5 / 10',
     },
     {
       icon: Briefcase,
@@ -45,10 +46,10 @@ export default function AboutSection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.45 }}
-          className="grid gap-8 lg:grid-cols-12 lg:items-center"
+          className="grid gap-8 lg:grid-cols-12 lg:items-start"
         >
-          {/* Row 1 Left: Circular Profile Photo aligned directly with Intro Paragraph */}
-          <div className="lg:col-span-4 flex flex-col items-center justify-center">
+          {/* Left Column: Circular Profile Photo & Tagline */}
+          <div className="lg:col-span-4 flex flex-col items-center lg:pt-4">
             <div className="relative h-72 w-72 sm:h-84 sm:w-84">
               <div
                 className="absolute -inset-2 rounded-full bg-gradient-to-tr from-[#8B5CF6]/25 via-[#8B5CF6]/10 to-transparent blur-xl"
@@ -77,37 +78,41 @@ export default function AboutSection() {
             </div>
           </div>
 
-          {/* Row 1 Right: Intro Paragraph */}
-          <div className="lg:col-span-8 flex items-center">
+          {/* Right Column: Intro Paragraph & Quick Facts */}
+          <div className="lg:col-span-8 flex flex-col gap-5">
             <div className="w-full rounded-2xl border border-zinc-800 bg-[#121218] p-6 md:p-8">
               <p className="text-base leading-relaxed text-zinc-300">
                 {PERSONAL_INFO.bio}
               </p>
             </div>
-          </div>
 
-          {/* Row 2 Right: Quick Facts (Degree / Goal, Location / Email) */}
-          <div className="lg:col-span-8 lg:col-start-5 grid gap-4 sm:grid-cols-2">
-            {quickFacts.map((fact) => {
-              const Icon = fact.icon;
-              return (
-                <div
-                  key={fact.label}
-                  className="rounded-2xl border border-zinc-800 bg-[#121218] p-5 transition-colors hover:border-[#8B5CF6]/40"
-                >
-                  <div className="flex items-center gap-2.5 text-xs font-semibold uppercase tracking-wider text-[#A78BFA] mb-1.5">
-                    <Icon className="h-4 w-4 text-[#8B5CF6]" />
-                    {fact.label}
+            <div className="grid gap-4 sm:grid-cols-2">
+              {quickFacts.map((fact) => {
+                const Icon = fact.icon;
+                return (
+                  <div
+                    key={fact.label}
+                    className="rounded-2xl border border-zinc-800 bg-[#121218] p-5 transition-colors hover:border-[#8B5CF6]/40"
+                  >
+                    <div className="flex items-center gap-2.5 text-xs font-semibold uppercase tracking-wider text-[#A78BFA] mb-1.5">
+                      <Icon className="h-4 w-4 text-[#8B5CF6]" />
+                      {fact.label}
+                    </div>
+                    <p className="text-sm text-zinc-200 leading-relaxed">{fact.value}</p>
+                    {fact.subValue && (
+                      <p className="text-sm text-zinc-400 leading-relaxed">
+                        {fact.subValue}
+                      </p>
+                    )}
+                    {fact.badge && (
+                      <span className="mt-2.5 inline-block rounded-lg border border-[#8B5CF6]/30 bg-[#8B5CF6]/10 px-2.5 py-0.5 text-xs font-medium text-[#A78BFA]">
+                        {fact.badge}
+                      </span>
+                    )}
                   </div>
-                  <p className="text-sm text-zinc-200 leading-relaxed">{fact.value}</p>
-                  {fact.subValue && (
-                    <p className="text-sm text-zinc-400 leading-relaxed">
-                      {fact.subValue}
-                    </p>
-                  )}
-                </div>
-              );
-            })}
+                );
+              })}
+            </div>
           </div>
         </motion.div>
       </div>

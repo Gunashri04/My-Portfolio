@@ -1,43 +1,28 @@
 import { useState } from 'react';
-import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { Download, Menu, X } from 'lucide-react';
 import { PERSONAL_INFO } from '../../data/profileData';
 
 const NAV_ITEMS = [
-  { label: 'Home', to: '/#hero', sectionId: 'hero' },
-  { label: 'About', to: '/#about', sectionId: 'about' },
-  { label: 'Education', to: '/#education', sectionId: 'education' },
-  { label: 'Skills', to: '/#skills', sectionId: 'skills' },
-  { label: 'Projects', to: '/projects', isRoute: true },
-  { label: 'Experience', to: '/experience', isRoute: true },
-  { label: 'Certifications', to: '/#certifications', sectionId: 'certifications' },
-  { label: 'Contact', to: '/#contact', sectionId: 'contact' },
+  { label: 'Home', sectionId: 'hero' },
+  { label: 'About', sectionId: 'about' },
+  { label: 'Skills', sectionId: 'skills' },
+  { label: 'Experience', sectionId: 'experience' },
+  { label: 'Projects', sectionId: 'projects' },
+  { label: 'Certifications', sectionId: 'certifications' },
+  { label: 'Education', sectionId: 'education' },
+  { label: 'Contact', sectionId: 'contact' },
 ];
 
 /**
- * Top sticky navigation bar with initials logo, section/page links,
+ * Top sticky navigation bar with initials logo, smooth-scrolling section links,
  * a "Download CV" button, and a responsive mobile drawer.
  */
 export default function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const location = useLocation();
-  const navigate = useNavigate();
 
-  // Navigate to Home section anchors smoothly even when starting from /projects
-  const handleNavClick = (item) => {
+  const scrollToSection = (sectionId) => {
     setMobileMenuOpen(false);
-
-    if (item.isRoute) {
-      navigate(item.to);
-      return;
-    }
-
-    if (location.pathname !== '/') {
-      navigate(item.to);
-      return;
-    }
-
-    const target = document.getElementById(item.sectionId);
+    const target = document.getElementById(sectionId);
     if (target) {
       target.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
@@ -47,10 +32,10 @@ export default function Navbar() {
     <header className="sticky top-0 z-50 border-b border-zinc-800/80 bg-[#0B0B0F]/85 backdrop-blur-md">
       <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">
         {/* Initials Logo */}
-        <Link
-          to="/"
-          onClick={() => setMobileMenuOpen(false)}
-          className="group flex items-center gap-3 focus:outline-none"
+        <button
+          type="button"
+          onClick={() => scrollToSection('hero')}
+          className="group flex items-center gap-3 focus:outline-none cursor-pointer"
         >
           <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#8B5CF6]/40 bg-[#121218] font-display text-sm font-bold tracking-tight text-white transition-colors group-hover:border-[#8B5CF6] group-hover:bg-[#8B5CF6]/15">
             {PERSONAL_INFO.initials}
@@ -58,27 +43,20 @@ export default function Navbar() {
           <span className="font-display text-base font-semibold tracking-tight text-zinc-100 transition-colors group-hover:text-white">
             {PERSONAL_INFO.name}
           </span>
-        </Link>
+        </button>
 
         {/* Desktop Menu Links */}
         <nav className="hidden items-center gap-0.5 lg:flex" aria-label="Primary Navigation">
-          {NAV_ITEMS.map((item) => {
-            const isRouteActive = item.isRoute && location.pathname === item.to;
-            return (
-              <button
-                key={item.label}
-                type="button"
-                onClick={() => handleNavClick(item)}
-                className={`rounded-lg px-2.5 py-2 text-sm font-medium whitespace-nowrap transition-colors cursor-pointer ${
-                  isRouteActive
-                    ? 'bg-[#8B5CF6]/15 text-[#A78BFA]'
-                    : 'text-zinc-300 hover:bg-zinc-800/60 hover:text-white'
-                }`}
-              >
-                {item.label}
-              </button>
-            );
-          })}
+          {NAV_ITEMS.map((item) => (
+            <button
+              key={item.label}
+              type="button"
+              onClick={() => scrollToSection(item.sectionId)}
+              className="rounded-lg px-2.5 py-2 text-sm font-medium whitespace-nowrap text-zinc-300 transition-colors hover:bg-zinc-800/60 hover:text-white cursor-pointer"
+            >
+              {item.label}
+            </button>
+          ))}
         </nav>
 
         {/* Desktop Download CV Button */}
@@ -111,23 +89,16 @@ export default function Navbar() {
       {mobileMenuOpen && (
         <div className="border-t border-zinc-800/80 bg-[#0F0F15] px-4 py-4 lg:hidden">
           <nav className="flex flex-col gap-1" aria-label="Mobile Navigation">
-            {NAV_ITEMS.map((item) => {
-              const isRouteActive = item.isRoute && location.pathname === item.to;
-              return (
-                <button
-                  key={item.label}
-                  type="button"
-                  onClick={() => handleNavClick(item)}
-                  className={`w-full rounded-lg px-3 py-2.5 text-left text-sm font-medium transition-colors ${
-                    isRouteActive
-                      ? 'bg-[#8B5CF6]/15 text-[#A78BFA]'
-                      : 'text-zinc-300 hover:bg-zinc-800/70 hover:text-white'
-                  }`}
-                >
-                  {item.label}
-                </button>
-              );
-            })}
+            {NAV_ITEMS.map((item) => (
+              <button
+                key={item.label}
+                type="button"
+                onClick={() => scrollToSection(item.sectionId)}
+                className="w-full rounded-lg px-3 py-2.5 text-left text-sm font-medium text-zinc-300 transition-colors hover:bg-zinc-800/70 hover:text-white"
+              >
+                {item.label}
+              </button>
+            ))}
             <a
               href={PERSONAL_INFO.resumePdf}
               download="Gunashri_V_I_Resume.pdf"

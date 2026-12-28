@@ -4,6 +4,7 @@ import { motion } from 'motion/react';
 import {
   AlertCircle,
   CheckCircle2,
+  Download,
   ExternalLink,
   Mail,
   MapPin,
@@ -146,6 +147,14 @@ export default function ContactSection() {
 
   const contactItems = [
     {
+      icon: Download,
+      label: 'Resume',
+      value: 'Download Resume (PDF)',
+      href: PERSONAL_INFO.resumePdf,
+      download: 'Gunashri_V_I_Resume.pdf',
+      external: true,
+    },
+    {
       icon: Mail,
       label: 'Email',
       value: PERSONAL_INFO.email,
@@ -224,6 +233,7 @@ export default function ContactSection() {
                 <a
                   key={item.label}
                   href={item.href}
+                  download={item.download}
                   target={item.external ? '_blank' : undefined}
                   rel={item.external ? 'noopener noreferrer' : undefined}
                   className="block focus:outline-none"

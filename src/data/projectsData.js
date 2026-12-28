@@ -1,5 +1,5 @@
 /**
- * All 9 documented projects displayed exclusively on the Projects page.
+ * All 9 documented projects displayed in the Projects section on Home.
  * Each project links directly to its GitHub repository (no screenshots or live demos).
  */
 
@@ -14,7 +14,7 @@ export const PROJECTS = [
   {
     id: 'farmii',
     title: 'FARMII – Farmer Support Platform',
-    categories: ['Full-Stack Web', 'AI & ML'],
+    categories: ['Full-Stack Web'],
     description:
       'Full-stack agricultural support platform connecting farmers with agricultural services and digital tools via dedicated farmer and agricultural hub interfaces.',
     techStack: [
@@ -24,9 +24,7 @@ export const PROJECTS = [
       'Node.js',
       'Express.js',
       'MongoDB',
-      'Mongoose',
-      'JWT',
-      'Scikit-learn',
+      'Python',
     ],
     highlights:
       'Farmer/hub portals, authentication, role-based access, frontend/backend integration, AI/ML feature integration.',
@@ -34,7 +32,7 @@ export const PROJECTS = [
   },
   {
     id: 'project-management-system',
-    title: 'Project Management System',
+    title: 'Project Management Application',
     categories: ['Full-Stack Web'],
     description:
       'Web application for organizing team activities, assigning tasks, monitoring project progress, and managing issues.',
@@ -45,10 +43,7 @@ export const PROJECTS = [
       'Node.js',
       'Express.js',
       'MongoDB',
-      'Mongoose',
-      'JWT',
       'Socket.IO',
-      'Recharts',
     ],
     highlights:
       'Login, task creation/assignment, progress tracking, dashboards, team management, issue tracking, bug reporting.',
@@ -57,7 +52,7 @@ export const PROJECTS = [
   {
     id: 'civicpulse-ai',
     title: 'CivicPulse-AI – Citizen Grievance Management Platform',
-    categories: ['Full-Stack Web', 'AI & ML'],
+    categories: ['AI & ML'],
     description:
       'Full-stack civic platform enabling citizens to submit public grievances, track complaints, and connect with government departments.',
     techStack: [
@@ -66,8 +61,6 @@ export const PROJECTS = [
       'TypeScript',
       'PostgreSQL',
       'JWT',
-      'JOSE',
-      'bcryptjs',
       'Leaflet',
     ],
     highlights:
@@ -81,11 +74,10 @@ export const PROJECTS = [
     description:
       'Bilingual (English and Tamil) tourism and livelihood platform promoting Kanyakumari District by connecting tourists with destinations, accommodations, local guides, eco-tourism experiences, and traditional handicrafts.',
     techStack: [
-      'React.js 19',
+      'React.js',
       'JavaScript',
       'Vite',
       'Tailwind CSS',
-      'Lucide React',
       'Node.js',
     ],
     highlights:
@@ -95,7 +87,7 @@ export const PROJECTS = [
   {
     id: 'anomalix',
     title: 'Anomalix – Credit Card Fraud Detection Platform',
-    categories: ['AI & ML', 'Full-Stack Web'],
+    categories: ['AI & ML'],
     description:
       'ML-based platform analysing credit card transactions to classify potentially fraudulent vs. legitimate transactions.',
     techStack: [
@@ -107,8 +99,6 @@ export const PROJECTS = [
       'LightGBM',
       'Pandas',
       'NumPy',
-      'SQLite',
-      'JavaScript',
     ],
     highlights:
       'Fraud prediction, multiple ML models, preprocessing, model evaluation, prediction dashboard, authentication, statistics.',
@@ -122,13 +112,11 @@ export const PROJECTS = [
       'Android-based spatial computing platform bringing interactive 3D experiences into real-world environments using AR, 3D rendering, and computer vision.',
     techStack: [
       'Kotlin',
-      'Android',
+      'Android SDK',
       'Google ARCore',
       'Google Filament',
       'SceneView',
       'MediaPipe',
-      'Kotlin Coroutines',
-      'Gradle Kotlin DSL',
     ],
     highlights:
       'AR environment tracking, 3D model rendering, hand tracking, gesture interactions, modular scene management.',
@@ -137,14 +125,14 @@ export const PROJECTS = [
   {
     id: 'legal-ai',
     title: 'Legal AI Simplifier',
-    categories: ['AI & ML', 'Full-Stack Web'],
+    categories: ['AI & ML'],
     description:
       'AI-powered legal assistance platform simplifying complex legal information and documents through natural language interaction.',
     techStack: [
       'React.js',
       'Python',
       'FastAPI',
-      'OpenAI',
+      'OpenAI API',
       'LangChain',
       'PostgreSQL',
       'Qdrant',
@@ -155,8 +143,8 @@ export const PROJECTS = [
   },
   {
     id: 'career-ai',
-    title: 'Career AI – Career Development Ecosystem',
-    categories: ['AI & ML', 'Full-Stack Web'],
+    title: 'Career AI – Career Recommendation System',
+    categories: ['AI & ML'],
     description:
       'Career guidance platform providing recommendations based on skills, interests, and academic backgrounds.',
     techStack: [
@@ -164,10 +152,8 @@ export const PROJECTS = [
       'Flask',
       'Scikit-learn',
       'Random Forest',
-      'HTML',
-      'CSS',
-      'JavaScript',
       'SQLite',
+      'Werkzeug',
     ],
     highlights:
       'Career recommendations, skill/interest matching, assessments, career guidance resources.',
@@ -183,9 +169,8 @@ export const PROJECTS = [
       'Python',
       'NumPy',
       'Scikit-learn',
-      'TF-IDF',
-      'cosine similarity',
       'NLP',
+      'TF-IDF',
     ],
     highlights:
       '26 predefined FAQs, text vectorization, similarity-based matching, fallback responses.',
